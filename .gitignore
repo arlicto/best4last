@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!/backend/.env.example
+
+# PHP
+/vendor/
+
+# Logs
+*.log
+
+# OS / editor
+.idea/
+.vscode/
+
+# Uploads / generated assets (keep if you want in repo)
+# images/movie_bg/*

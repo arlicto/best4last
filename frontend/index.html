@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&amp;family=Manrope:wght@200..800&amp;family=Space_Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#690000",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary-container": "#ff9f91",
+                    "on-tertiary-container": "#9ea9ff",
+                    "on-surface": "#e5e2e1",
+                    "background": "#131313",
+                    "secondary-container": "#89241b",
+                    "on-primary-fixed": "#410000",
+                    "on-primary-container": "#ff907f",
+                    "secondary-fixed-dim": "#ffb4a9",
+                    "surface-container-highest": "#353534",
+                    "on-secondary-fixed": "#410001",
+                    "surface-variant": "#353534",
+                    "surface-dim": "#131313",
+                    "inverse-primary": "#b52619",
+                    "on-secondary-fixed-variant": "#862219",
+                    "primary": "#ffb4a8",
+                    "tertiary-fixed-dim": "#bcc3ff",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed": "#000d60",
+                    "secondary-fixed": "#ffdad5",
+                    "surface": "#131313",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary": "#001a98",
+                    "on-secondary": "#660805",
+                    "surface-container": "#201f1f",
+                    "secondary": "#ffb4a9",
+                    "surface-tint": "#ffb4a8",
+                    "outline-variant": "#5a403c",
+                    "on-background": "#e5e2e1",
+                    "tertiary-fixed": "#dfe0ff",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "on-primary-fixed-variant": "#920703",
+                    "primary-fixed": "#ffdad4",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface-bright": "#393939",
+                    "inverse-surface": "#e5e2e1",
+                    "on-surface-variant": "#e3beb8",
+                    "on-tertiary-fixed-variant": "#0d2ccc",
+                    "error-container": "#93000a",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "outline": "#aa8984",
+                    "tertiary": "#bcc3ff",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-container": "#0025c8",
+                    "primary-container": "#8b0000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Epilogue"],
+                    "body": ["Manrope"],
+                    "label": ["Space_Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .vignette {
+            background: radial-gradient(circle, rgba(32,31,31,1) 0%, rgba(19,19,19,1) 100%);
+        }
+        .inner-glow {
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="vignette min-h-screen">
+<nav class="bg-[#1c1b1b] flex justify-between items-center px-12 py-6 w-full max-w-none fixed top-0 z-50">
+<a class="text-2xl font-black tracking-[0.1em] text-[#ffb4a8] dark:text-[#ffb4a8] font-['Epilogue'] uppercase" href="index.html">
+            best4last
+        </a>
+<div class="hidden md:flex items-center gap-10 font-['Epilogue'] tracking-tighter font-bold uppercase text-xs">
+<a class="text-[#e5e2e1] hover:text-[#ffb4a8] transition-colors duration-300" href="movies.php">ARCHIVE</a>
+<a class="text-[#ffb4a8] border-b-2 border-[#8b0000] pb-1" href="index.html">CINEMA</a>
+<a class="text-[#e5e2e1] hover:text-[#ffb4a8] transition-colors duration-300" href="reviews.php">REVIEWS</a>
+<a class="text-[#e5e2e1] hover:text-[#ffb4a8] transition-colors duration-300" data-auth-admin href="admin.php" style="display:none">ADMIN</a>
+</div>
+<div class="flex items-center gap-6">
+<a class="bg-[#8b0000] hover:bg-[#920703] transition-colors text-[#ffdad4] font-['Space_Grotesk'] text-[10px] tracking-[0.25em] font-bold uppercase px-4 py-2 rounded-md" data-auth-join href="register.php">JOIN</a>
+<a class="bg-[#8b0000] hover:bg-[#920703] transition-colors text-[#ffdad4] font-['Space_Grotesk'] text-[10px] tracking-[0.25em] font-bold uppercase px-4 py-2 rounded-md" data-auth-logout href="../backend/auth.php?action=logout" style="display:none">LOG OUT</a>
+<span class="font-label text-[10px] tracking-[0.25em] uppercase text-on-surface-variant" data-auth-name style="display:none"></span>
+<a href="login.php" aria-label="Account"><span class="material-symbols-outlined text-[#e5e2e1] text-2xl cursor-pointer hover:text-[#ffb4a8] transition-colors">account_circle</span></a>
+</div>
+</nav>
+<main class="pt-24">
+<section class="relative h-screen flex items-end pb-24 px-12 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="Cinematic still from Inception" src="../images/movie_bg/home/inception.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-transparent to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-[#131313] via-transparent to-transparent opacity-80"></div>
+</div>
+<div class="relative z-10 max-w-4xl">
+<div class="flex items-center gap-3 mb-4">
+<span class="font-['Space_Grotesk'] text-xs tracking-widest text-[#ffb4a8] uppercase bg-[#8b0000]/20 px-3 py-1 rounded">FEATURED REVIEW</span>
+<span class="font-['Space_Grotesk'] text-xs tracking-widest text-[#e5e2e1]/60 uppercase">2010 • SCI-FI / THRILLER</span>
+</div>
+<h1 class="font-['Epilogue'] text-8xl font-black tracking-tighter text-[#e5e2e1] mb-6 leading-[0.9]">
+                    INCEPTION
+                </h1>
+<p class="font-['Manrope'] text-xl text-[#e5e2e1]/80 max-w-2xl mb-10 leading-relaxed">
+                    A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO, but his tragic past may doom the project and his team to disaster.
+                </p>
+<div class="flex items-center gap-8">
+<a class="bg-[#8b0000] text-[#410000] px-10 py-4 font-['Epilogue'] font-extrabold uppercase tracking-widest hover:bg-[#920703] transition-colors rounded-md text-sm" href="movie_details.php?id=4">
+                        READ CRITIQUE
+                    </a>
+<div class="flex flex-col">
+<span class="font-['Space_Grotesk'] text-[10px] text-[#ffb4a8] tracking-[0.3em] uppercase mb-1">SCORE</span>
+<div class="flex items-center gap-2">
+<div class="w-32 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-[#ffb4a8] h-full w-[96%]"></div>
+</div>
+<span class="font-['Space_Grotesk'] font-bold text-[#e5e2e1]">4.9</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-surface-container-low py-32 px-12">
+<div class="flex justify-between items-end mb-24">
+<div class="max-w-xl">
+<h2 class="font-['Epilogue'] text-5xl font-black tracking-tighter uppercase mb-4">THE RECENT SLATE</h2>
+<p class="font-['Manrope'] text-[#e5e2e1]/60">Critical dissections of this season's most controversial and celebrated visual achievements.</p>
+</div>
+<a class="font-['Space_Grotesk'] text-xs tracking-[0.2em] text-[#ffb4a8] border-b border-[#8b0000]/30 pb-2 cursor-pointer hover:text-[#e5e2e1] transition-colors" href="movies.php">
+                    BROWSE ARCHIVE
+                </a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="group relative">
+<div class="aspect-[2/3] overflow-hidden rounded-lg mb-8 inner-glow relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Interstellar poster" src="../images/movie_bg/interstellar.jpg"/>
+<div class="absolute top-4 right-4 bg-surface-container-highest/90 backdrop-blur-md px-3 py-1 rounded text-[10px] font-['Space_Grotesk'] font-bold tracking-widest">
+                            2014
+                        </div>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-['Epilogue'] text-2xl font-bold tracking-tight uppercase">INTERSTELLAR</h3>
+<div class="text-right">
+<span class="font-['Space_Grotesk'] text-xs text-[#ffb4a8]" data-movie-rating="1">—</span>
+</div>
+</div>
+<p class="font-['Manrope'] text-[#e5e2e1]/50 text-sm mb-8 line-clamp-2">
+                        A journey beyond the stars where humanity’s survival depends on a leap through space and time.
+                    </p>
+<a class="w-full border border-[#ffb4a8]/20 py-4 font-['Space_Grotesk'] text-xs tracking-[0.3em] font-bold uppercase hover:bg-primary-container hover:text-on-primary-container transition-all block text-center" href="movie_details.php?id=1">
+                        VIEW REVIEWS
+                    </a>
+</div>
+<div class="group relative">
+<div class="aspect-[2/3] overflow-hidden rounded-lg mb-8 inner-glow relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Project Hail Mary poster" src="../images/movie_bg/project_hail_mary.jpg"/>
+<div class="absolute top-4 right-4 bg-surface-container-highest/90 backdrop-blur-md px-3 py-1 rounded text-[10px] font-['Space_Grotesk'] font-bold tracking-widest">
+                            2021
+                        </div>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-['Epilogue'] text-2xl font-bold tracking-tight uppercase">PROJECT HAIL MARY</h3>
+<div class="text-right">
+<span class="font-['Space_Grotesk'] text-xs text-[#ffb4a8]" data-movie-rating="2">—</span>
+</div>
+</div>
+<p class="font-['Manrope'] text-[#e5e2e1]/50 text-sm mb-8 line-clamp-2">
+                        A lone astronaut wakes up on a mission to save Earth—with no memory of who he is or why he’s there.
+                    </p>
+<a class="w-full border border-[#ffb4a8]/20 py-4 font-['Space_Grotesk'] text-xs tracking-[0.3em] font-bold uppercase hover:bg-primary-container hover:text-on-primary-container transition-all block text-center" href="movie_details.php?id=2">
+                        VIEW REVIEWS
+                    </a>
+</div>
+<div class="group relative">
+<div class="aspect-[2/3] overflow-hidden rounded-lg mb-8 inner-glow relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="The God Father poster" src="../images/movie_bg/godfather.jpg"/>
+<div class="absolute top-4 right-4 bg-surface-container-highest/90 backdrop-blur-md px-3 py-1 rounded text-[10px] font-['Space_Grotesk'] font-bold tracking-widest">
+                            1972
+                        </div>
+</div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-['Epilogue'] text-2xl font-bold tracking-tight uppercase">THE GOD FATHER</h3>
+<div class="text-right">
+<span class="font-['Space_Grotesk'] text-xs text-[#ffb4a8]" data-movie-rating="3">—</span>
+</div>
+</div>
+<p class="font-['Manrope'] text-[#e5e2e1]/50 text-sm mb-8 line-clamp-2">
+                        The aging patriarch of an organized crime dynasty transfers control of his empire to his reluctant son.
+                    </p>
+<a class="w-full border border-[#ffb4a8]/20 py-4 font-['Space_Grotesk'] text-xs tracking-[0.3em] font-bold uppercase hover:bg-primary-container hover:text-on-primary-container transition-all block text-center" href="movie_details.php?id=3">
+                        VIEW REVIEWS
+                    </a>
+</div>
+</div>
+</section>
+<section class="py-32 px-12 bg-background flex flex-col items-center text-center">
+<h4 class="font-['Space_Grotesk'] text-[#ffb4a8] tracking-[0.5em] text-xs uppercase mb-8">SUBSCRIBE TO THE ANALOGUE</h4>
+<h2 class="font-['Epilogue'] text-6xl font-black tracking-tighter uppercase mb-12 max-w-2xl">THE WEEKLY PROJECTION IN YOUR INBOX</h2>
+<div class="w-full max-w-xl flex">
+<input class="bg-surface-container-lowest border-none outline-none focus:ring-0 focus:border-l-2 focus:border-[#8b0000] w-full px-6 py-4 font-['Space_Grotesk'] text-xs tracking-widest text-on-surface-variant transition-all" placeholder="YOUR@EMAIL.COM" type="email"/>
+<button class="bg-[#8b0000] px-8 py-4 font-['Space_Grotesk'] text-xs tracking-[0.2em] font-bold uppercase hover:bg-[#920703] transition-colors">JOIN</button>
+</div>
+</section>
+</main>
+<footer class="bg-[#0e0e0e] flex flex-col items-center gap-8 w-full border-t border-[#353534]/10 py-16">
+<a class="text-[#ffb4a8] text-lg font-bold uppercase" href="index.html">best4last</a>
+<div class="flex gap-8">
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#353534] hover:text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="#">PRIVACY</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#353534] hover:text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="#">TERMS</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#353534] hover:text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="movies.php">ARCHIVE</a>
+<a class="font-['Space_Grotesk'] text-xs tracking-widest uppercase text-[#353534] hover:text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="#">CONTACT</a>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-[#353534]">
+                &copy; 2024 best4last. ALL RIGHTS RESERVED.
+            </div>
+<div class="font-['Space_Grotesk'] text-[10px] tracking-widest uppercase text-[#ffb4a8]/40">
+                Done by Kushal and Adam
+            </div>
+</div>
+</footer>
+<script>
+(() => {
+  const joinEl = document.querySelector('[data-auth-join]');
+  const logoutEl = document.querySelector('[data-auth-logout]');
+  const nameEl = document.querySelector('[data-auth-name]');
+  const adminEl = document.querySelector('[data-auth-admin]');
+  if (!joinEl || !logoutEl) return;
+
+  fetch('../backend/auth.php?action=me', { credentials: 'same-origin' })
+    .then((r) => r.json())
+    .then((data) => {
+      if (!data || !data.logged_in) return;
+      if (nameEl) {
+        const name = String(data.name || '').trim();
+        if (name) {
+          nameEl.textContent = name;
+          nameEl.style.display = '';
+        }
+      }
+      if (adminEl) {
+        const role = String(data.role || '').trim();
+        if (role === 'admin') {
+          adminEl.style.display = '';
+        }
+      }
+      joinEl.style.display = 'none';
+      logoutEl.style.display = '';
+    })
+    .catch(() => {});
+})();
+</script>
+<script>
+(() => {
+  const els = Array.from(document.querySelectorAll('[data-movie-rating]'));
+  if (els.length === 0) return;
+
+  fetch('../backend/movie_stats.php', { credentials: 'same-origin' })
+    .then((r) => r.json())
+    .then((data) => {
+      if (!data || !data.ok || !data.stats) return;
+      const stats = data.stats;
+
+      els.forEach((el) => {
+        const id = String(el.getAttribute('data-movie-rating') || '').trim();
+        if (!id || !stats[id]) return;
+        const avg = Number(stats[id].avg_rating || 0);
+        const count = Number(stats[id].review_count || 0);
+        if (count <= 0) {
+          el.textContent = '—';
+          return;
+        }
+        el.textContent = `${avg.toFixed(1)} / 5.0 (${count})`;
+      });
+    })
+    .catch(() => {});
+})();
+</script>
+</body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta http-equiv="refresh" content="0; url=movies.php"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@700;800;900&amp;family=Manrope:wght@400;500;600&amp;family=Space_Grotesk:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-primary": "#690000",
+                  "inverse-on-surface": "#313030",
+                  "on-secondary-container": "#ff9f91",
+                  "on-tertiary-container": "#9ea9ff",
+                  "on-surface": "#e5e2e1",
+                  "background": "#131313",
+                  "secondary-container": "#89241b",
+                  "on-primary-fixed": "#410000",
+                  "on-primary-container": "#ff907f",
+                  "secondary-fixed-dim": "#ffb4a9",
+                  "surface-container-highest": "#353534",
+                  "on-secondary-fixed": "#410001",
+                  "surface-variant": "#353534",
+                  "surface-dim": "#131313",
+                  "inverse-primary": "#b52619",
+                  "on-secondary-fixed-variant": "#862219",
+                  "primary": "#ffb4a8",
+                  "tertiary-fixed-dim": "#bcc3ff",
+                  "surface-container-high": "#2a2a2a",
+                  "on-tertiary-fixed": "#000d60",
+                  "secondary-fixed": "#ffdad5",
+                  "surface": "#131313",
+                  "on-error-container": "#ffdad6",
+                  "on-tertiary": "#001a98",
+                  "on-secondary": "#660805",
+                  "surface-container": "#201f1f",
+                  "secondary": "#ffb4a9",
+                  "surface-tint": "#ffb4a8",
+                  "outline-variant": "#5a403c",
+                  "on-background": "#e5e2e1",
+                  "tertiary-fixed": "#dfe0ff",
+                  "primary-fixed-dim": "#ffb4a8",
+                  "on-primary-fixed-variant": "#920703",
+                  "primary-fixed": "#ffdad4",
+                  "surface-container-lowest": "#0e0e0e",
+                  "surface-bright": "#393939",
+                  "inverse-surface": "#e5e2e1",
+                  "on-surface-variant": "#e3beb8",
+                  "on-tertiary-fixed-variant": "#0d2ccc",
+                  "error-container": "#93000a",
+                  "on-error": "#690005",
+                  "error": "#ffb4ab",
+                  "outline": "#aa8984",
+                  "tertiary": "#bcc3ff",
+                  "surface-container-low": "#1c1b1b",
+                  "tertiary-container": "#0025c8",
+                  "primary-container": "#8b0000"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.125rem",
+                  "lg": "0.25rem",
+                  "xl": "0.5rem",
+                  "full": "0.75rem"
+          },
+          "fontFamily": {
+                  "headline": ["Epilogue"],
+                  "body": ["Manrope"],
+                  "label": ["Space_Grotesk"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #353534;
+    }
+    .inner-glow {
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TOP APP BAR -->
+<nav class="bg-[#1c1b1b] grid grid-cols-3 items-center px-12 py-6 w-full max-w-none fixed top-0 z-50">
+<a class="text-2xl font-black tracking-[0.1em] text-[#ffb4a8] dark:text-[#ffb4a8] font-['Epilogue'] uppercase" href="index.html">
+      best4last
+    </a>
+<div class="hidden md:flex items-center justify-center gap-10 font-['Epilogue'] tracking-tighter font-bold uppercase text-xs">
+<a class="text-[#ffb4a8] border-b-2 border-[#8b0000] pb-1" href="movies.php">ARCHIVE</a>
+<a class="text-[#e5e2e1] hover:text-[#ffb4a8] transition-colors duration-300" href="index.html">CINEMA</a>
+<a class="text-[#e5e2e1] hover:text-[#ffb4a8] transition-colors duration-300" href="reviews.php">REVIEWS</a>
+</div>
+<div class="flex items-center justify-end gap-6">
+<div class="bg-surface-container-lowest flex items-center px-4 py-2 rounded-lg border-l-2 border-primary w-64 shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant scale-75">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-label tracking-widest text-on-surface ml-2 placeholder:text-outline-variant uppercase w-full min-w-0" placeholder="FIND A FILM..." type="text"/>
+</div>
+<a class="bg-[#8b0000] hover:bg-[#920703] transition-colors text-[#ffdad4] font-['Space_Grotesk'] text-[10px] tracking-[0.25em] font-bold uppercase px-4 py-2 rounded-md" data-auth-join href="register.php">JOIN</a>
+<a href="login.php"><span class="material-symbols-outlined text-[#e5e2e1] text-2xl cursor-pointer hover:text-[#ffb4a8] transition-colors">account_circle</span></a>
+</div>
+</nav>
+<main class="pt-24 min-h-screen">
+<!-- HERO SECTION / HEADER -->
+<section class="px-12 pt-20 pb-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div>
+<span class="font-label text-primary tracking-[0.4em] uppercase text-xs mb-4 block">Archive Directory</span>
+<h1 class="font-headline text-7xl font-black tracking-tighter uppercase leading-none">The Vault</h1>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-4 items-center mb-2">
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg font-label text-xs tracking-widest transition-all hover:bg-on-primary-fixed-variant">ALL</button>
+<button class="bg-surface-container-low text-on-surface-variant border border-outline-variant/20 px-6 py-2 rounded-lg font-label text-xs tracking-widest hover:text-primary transition-all">SCI-FI</button>
+<button class="bg-surface-container-low text-on-surface-variant border border-outline-variant/20 px-6 py-2 rounded-lg font-label text-xs tracking-widest hover:text-primary transition-all">DRAMA</button>
+<button class="bg-surface-container-low text-on-surface-variant border border-outline-variant/20 px-6 py-2 rounded-lg font-label text-xs tracking-widest hover:text-primary transition-all">NOIR</button>
+</div>
+</div>
+</section>
+<!-- ARCHIVE GRID -->
+<section class="px-12 pb-32">
+<div class="flex flex-col gap-12">
+<!-- Film Entry 01 -->
+<div class="group flex flex-col lg:flex-row gap-8 items-start bg-surface-container-low p-6 lg:p-0 rounded-xl overflow-hidden transition-all duration-500 hover:bg-surface-container transition-all">
+<div class="w-full lg:w-2/5 aspect-[16/9] overflow-hidden rounded-lg lg:rounded-none lg:rounded-l-lg inner-glow">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0" data-alt="Cinematic shot of a rainy neon-lit city street at night with dramatic reflections and noir atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcnFsZegHSE7d7iQExGrhwdggayJz3mPUMkCEn0yUQIn3cKIX6ThEc4knoiMFNM_QyPWYAGQGgezvC-5NEzgqQXU1r2FRR6fmcDJwrU_wZpuwovHocdcPvxrkFS1evaMWUE0O6Kpx13NBlivLyq09oj6u80RtEAnYAqSYj-QEGL2xgYdbDDPGPCoeu-AanO2A9RFgkV6gGqk7coZ3N-fK1WlluvTuTsqbZtz7paHfEAn-8oSNDDLX1pxIv73qFW0Km-QN-JJFaSR7Y"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-6 lg:pr-12">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label text-xs text-primary tracking-widest">NOIR / SCI-FI</span>
+<span class="font-label text-xs text-on-surface-variant tracking-widest uppercase">Director: Denis Villeneuve</span>
+</div>
+<h2 class="font-headline text-4xl font-bold tracking-tight uppercase group-hover:text-primary transition-colors">Blade Runner 2049</h2>
+</div>
+<div class="text-right">
+<div class="font-label text-xs text-on-surface-variant tracking-widest uppercase mb-1">Year</div>
+<div class="font-headline text-xl">2017</div>
+</div>
+</div>
+<p class="text-on-surface-variant font-body max-w-2xl my-6 leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+              Young Blade Runner K's discovery of a long-buried secret leads him to track down former Blade Runner Rick Deckard, who's been missing for thirty years.
+            </p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-8">
+<div>
+<div class="font-label text-[10px] text-on-surface-variant tracking-[0.2em] uppercase mb-2">Rating</div>
+<div class="flex items-center gap-2">
+<div class="w-32 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[80%]"></div>
+</div>
+<span class="font-label text-xs text-on-surface">8.0/10</span>
+</div>
+</div>
+</div>
+<a class="bg-primary-container text-on-primary-container px-8 py-3 rounded-md font-label text-xs tracking-[0.2em] font-bold transition-all hover:bg-on-primary-fixed-variant uppercase" href="movies.php">REVIEWS</a>
+</div>
+</div>
+</div>
+<!-- Film Entry 02 -->
+<div class="group flex flex-col lg:flex-row gap-8 items-start bg-surface-container-low p-6 lg:p-0 rounded-xl overflow-hidden transition-all duration-500 hover:bg-surface-container">
+<div class="w-full lg:w-2/5 aspect-[16/9] overflow-hidden rounded-lg lg:rounded-none lg:rounded-l-lg inner-glow">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0" data-alt="Extreme close up of a film projector lens in a dark room with dust motes caught in the light beam" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4eop8LMpeHwgPRlwkduA039Q_WionQB-27gzQOqajoEw5A2oE8qqcy78wXSde7pDzNR5X4T1zOyMq1-cEgnoq70lCN3NdLhC46ojgERPOAhTnKgSDDboV-yqcS6y7BNEMXCwN2A1cELSfD2SjB-TID58VBcWzOrZKsFc_sTtzth7y50J3VvIXVMfcs9kRdZ2QQRoJXwBNPxExD3NN7G9ASo4iYPkFBzTwMy8scMZQ6OdotUlIcj1M0a6PyIZiGw4M-PL-oC_g5hk9"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-6 lg:pr-12">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label text-xs text-primary tracking-widest">NOIR / CRIME</span>
+<span class="font-label text-xs text-on-surface-variant tracking-widest uppercase">Director: Billy Wilder</span>
+</div>
+<h2 class="font-headline text-4xl font-bold tracking-tight uppercase group-hover:text-primary transition-colors">Double Indemnity</h2>
+</div>
+<div class="text-right">
+<div class="font-label text-xs text-on-surface-variant tracking-widest uppercase mb-1">Year</div>
+<div class="font-headline text-xl">1944</div>
+</div>
+</div>
+<p class="text-on-surface-variant font-body max-w-2xl my-6 leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+              An insurance representative lets himself be talked into a murder/insurance fraud scheme that arouses the suspicion of an insurance investigator.
+            </p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-8">
+<div>
+<div class="font-label text-[10px] text-on-surface-variant tracking-[0.2em] uppercase mb-2">Rating</div>
+<div class="flex items-center gap-2">
+<div class="w-32 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[83%]"></div>
+</div>
+<span class="font-label text-xs text-on-surface">8.3/10</span>
+</div>
+</div>
+</div>
+<a class="bg-primary-container text-on-primary-container px-8 py-3 rounded-md font-label text-xs tracking-[0.2em] font-bold transition-all hover:bg-on-primary-fixed-variant uppercase" href="movies.php">REVIEWS</a>
+</div>
+</div>
+</div>
+<!-- Film Entry 03 -->
+<div class="group flex flex-col lg:flex-row gap-8 items-start bg-surface-container-low p-6 lg:p-0 rounded-xl overflow-hidden transition-all duration-500 hover:bg-surface-container">
+<div class="w-full lg:w-2/5 aspect-[16/9] overflow-hidden rounded-lg lg:rounded-none lg:rounded-l-lg inner-glow">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 filter grayscale group-hover:grayscale-0" data-alt="Moody theater interior with rows of velvet seats and a glowing silver screen in the distance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABCBtbi8jC4IrVnOzaOOURvmPo4pb21msybeZrbbQnEfEi4ncmNCOuuzlSSWi4DaNvtoiRoj8iz3B4X9ZCgQ6erIAMjMtNOo19AwB1Rsd3rx4C6AleAJlkouaTszKSyxmTjmNFxsZx64EjExliAizs70-F4MsWEVY-X2DkEs9ySfVhI_UB3H0uyJm4cMg7QJ1X_Q4Q_xhQZ9jnHGjPDdKnzqnG4CoJH63u9gf16eMdN9Fj75b_PSNJrhY0049ZehUmv-G9hc4WBrCN"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-6 lg:pr-12">
+<div class="flex justify-between items-start">
+<div>
+<div class="flex items-center gap-4 mb-2">
+<span class="font-label text-xs text-primary tracking-widest">DRAMA / MYSTERY</span>
+<span class="font-label text-xs text-on-surface-variant tracking-widest uppercase">Director: Alfred Hitchcock</span>
+</div>
+<h2 class="font-headline text-4xl font-bold tracking-tight uppercase group-hover:text-primary transition-colors">Vertigo</h2>
+</div>
+<div class="text-right">
+<div class="font-label text-xs text-on-surface-variant tracking-widest uppercase mb-1">Year</div>
+<div class="font-headline text-xl">1958</div>
+</div>
+</div>
+<p class="text-on-surface-variant font-body max-w-2xl my-6 leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+              A former police detective juggles his personal demons and becomes obsessed with the hauntingly beautiful woman he has been hired to trail.
+            </p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-8">
+<div>
+<div class="font-label text-[10px] text-on-surface-variant tracking-[0.2em] uppercase mb-2">Rating</div>
+<div class="flex items-center gap-2">
+<div class="w-32 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+<span class="font-label text-xs text-on-surface">8.8/10</span>
+</div>
+</div>
+</div>
+<a class="bg-primary-container text-on-primary-container px-8 py-3 rounded-md font-label text-xs tracking-[0.2em] font-bold transition-all hover:bg-on-primary-fixed-variant uppercase" href="movies.php">REVIEWS</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PAGINATION / MORE -->
+<section class="flex justify-center pb-32">
+<button class="group flex items-center gap-4 bg-transparent border border-outline-variant text-on-surface px-12 py-4 rounded-lg font-label text-xs tracking-widest hover:border-primary transition-all">
+        LOAD MORE ENTRIES
+        <span class="material-symbols-outlined text-primary group-hover:translate-y-1 transition-transform">expand_more</span>
+</button>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="bg-[#0e0e0e] dark:bg-[#0e0e0e] flex flex-col items-center gap-8 w-full border-t border-[#353534]/10 py-16">
+<a class="text-lg font-bold text-[#ffb4a8] font-headline tracking-[0.2em] uppercase" href="index.html">best4last</a>
+<div class="font-label text-xs tracking-widest text-[#e5e2e1] opacity-70">Done by Kushal and Adam</div>
+<div class="flex gap-12">
+<a class="font-label text-xs tracking-widest uppercase text-[#353534] hover:text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="#">PRIVACY</a>
+<a class="font-label text-xs tracking-widest uppercase text-[#353534] hover:text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="#">TERMS</a>
+<a class="font-label text-xs tracking-widest uppercase text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="movies.php">ARCHIVE</a>
+<a class="font-label text-xs tracking-widest uppercase text-[#353534] hover:text-[#ffb4a8] transition-opacity opacity-80 hover:opacity-100" href="#">CONTACT</a>
+</div>
+<div class="text-[10px] font-label text-[#353534] tracking-[0.3em]">
+      © 2024 best4last. ALL RIGHTS RESERVED.
+    </div>
+</footer>
+</body></html>
